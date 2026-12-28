@@ -27,3 +27,22 @@ Synthetic examples only.
 
 ## Anti-patterns
 - Copying source schemas into Gold, metric logic in every report, shared admin accounts, no owner/steward, lift-and-shift without reconciliation.
+
+## Architecture data flow
+
+```mermaid
+flowchart LR
+  S[Sources] --> I[Ingest] --> B[(Bronze)] --> SV[(Silver)] --> G[(Gold)] --> BI[BI/AI]
+  GOV[Governance/Security/FinOps] -.-> B
+  GOV -.-> G
+```
+
+**Components:** Layered medallion flow with governance, security, and FinOps as cross-cutting planes. See README for the detailed diagram.
+
+## Artifacts
+
+| Artifact | Description | Location | Owner | Lifecycle |
+|---|---|---|---|---|
+| ADRs/diagrams | Architecture decisions | Git/docs | Data Architect | Reviewed/versioned |
+| IaC + pipelines | Provisioning/orchestration | Git, cloud workspaces | Platform/Data Eng | CI/CD env promotion |
+| Tables/models/dashboards | Gold + BI | Lakehouse/warehouse, Power BI | Analytics/BI | Certified, SLA |
